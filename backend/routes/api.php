@@ -43,37 +43,45 @@
   });
 
   
-  Route::post('/login', function (Request $request) {
-    $credentials = $request->validate([
-        'email' => 'required|email',
-        'password' => 'required'
-    ]);
+  use Illuminate\Support\Facades\Hash;
 
-    if (!Auth::attempt($credentials)) {
-        return response()->json(['message' => 'Credenciais inválidas'], 401);
-    }
+    Route::post('/login', function (Request $request) {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
-    $user = $request->user();
+        $user = User::where('email', $credentials['email'])->first();
 
-    $token = $user->createToken('access-token')->plainTextToken;
+        if (!$user || !Hash::check($credentials['password'], $user->password)) {
+            return response()->json([
+                'message' => 'Credenciais inválidas',
+            ], 401);
+        }
 
-    return response()->json([
-        'token' => $token,
-        'user' => $user
-    ]);
-  });
+        $token = $user->createToken('access-token')->plainTextToken;
+
+        return response()->json([
+            'token' => $token,
+            'user'  => $user,
+        ]);
+    });
 
   Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
   Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
   Route::middleware('auth:sanctum')->group(function () {
+    
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
 
-    Route::post('/logout', function () {
-        Auth::logout();
-        return response()->json(['message' => 'Logout realizado']);
+    Route::post('/logout', function (Request $request) {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Logout realizado',
+        ]);
     });
     
     /* Main Routes */
