@@ -13,7 +13,7 @@ use App\Models\UserReview;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Storage;
-// use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class ProductController extends Controller
 {
@@ -40,7 +40,7 @@ class ProductController extends Controller
         $uploadedImage = cloudinary()->uploadApi()->upload(
             $request->file('image')->getRealPath(),
             [
-                'folder' => 'products',
+                'folder' => 'lehinshopping/products',
             ]
         );
 
@@ -54,6 +54,7 @@ class ProductController extends Controller
             'amount' => (int) $request->amount,
             'price' => (float) $request->price,
             'image' => $imageUrl,
+            'image_public_id' => $uploadedImage['public_id'],
         ]);
 
         return response()->json([
@@ -140,8 +141,17 @@ class ProductController extends Controller
     }
 
 
-    public function destroy(int $id):JsonResponse {
-        Product::destroy($id);
+    public function destroy(int $id): JsonResponse
+    {
+        $product = Product::findOrFail($id);
+
+        if ($product->image_public_id) {
+            cloudinary()->uploadApi()->destroy(
+                $product->image_public_id
+            );
+        }
+
+        $product->delete();
 
         return response()->json([
             'message' => 'Produto removido com sucesso',
@@ -176,7 +186,7 @@ class ProductController extends Controller
             $uploadedImage = cloudinary()->uploadApi()->upload(
                 $request->file('image')->getRealPath(),
                 [
-                    'folder' => 'products',
+                    'folder' => 'lehinshopping/products',
                 ]
             );
 
@@ -304,7 +314,7 @@ class ProductController extends Controller
         $uploadedImage = cloudinary()->uploadApi()->upload(
             $request->file('image')->getRealPath(),
             [
-                'folder' => 'product_suggests',
+                'folder' => 'lehinshopping/products_suggests',
             ]
         );
 

@@ -3,24 +3,19 @@
 return [
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
 
-    // 'allowed_origins' => ['*'],
-    'allowed_origins' => explode(',', env('CORS_ALLOWED_ORIGINS', '*')),
-
-    'allowed_headers' => ['*'],
     'allowed_methods' => ['*'],
 
+    'allowed_origins' => [
+        'http://localhost:5173',
+    ],
+
+    'allowed_origins_patterns' => [],
+
+    'allowed_headers' => ['*'],
+
+    'exposed_headers' => [],
+
+    'max_age' => 0,
+
+    'supports_credentials' => false,
 ];
-
-
-
-// return [
-//     'paths' => ['api/*', 'sanctum/csrf-cookie'],
-
-//     'allowed_origins' => [
-//         'http://192.168.0.4:5173',
-//     ],
-
-//     'allowed_headers' => ['*'],
-//     'allowed_methods' => ['*'],
-
-// ];

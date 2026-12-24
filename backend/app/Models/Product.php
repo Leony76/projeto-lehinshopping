@@ -16,6 +16,7 @@ class Product extends Model
 
     protected $fillable = [
         'image',
+        'image_public_id',
         'name',
         'amount',
         'category',

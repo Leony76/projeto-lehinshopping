@@ -1,7 +1,7 @@
 export type ProductSuggest = {
   name: string;
   category: "" | "Artesanal" | "Cozinha" | "Limpeza" | "Eletrônico" | "Móveis";
-  image: File | null;
+  image: null | string;
   imagePreview: string | null;
   description: string;
   price: string;

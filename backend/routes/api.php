@@ -20,53 +20,9 @@
     return session('teste');
   });
   
-  Route::post('/register', function (Request $request) {
-    $data = $request->validate([
-        'name' => 'required|string',
-        'email' => 'required|email|unique:users',
-        'password' => 'required|min:6'
-    ]);
 
-    $user = User::create([
-        'name' => $data['name'],
-        'email' => $data['email'],
-        'wallet' => 1000000.00,
-        'password' => bcrypt($data['password']),
-    ]);
-    
-    $token = $user->createToken('auth_token')->plainTextToken;
-
-    return response()->json([
-        'user' => $user,
-        'token' => $token,
-    ]);
-  });
-
-  
-  use Illuminate\Support\Facades\Hash;
-
-    Route::post('/login', function (Request $request) {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
-
-        $user = User::where('email', $credentials['email'])->first();
-
-        if (!$user || !Hash::check($credentials['password'], $user->password)) {
-            return response()->json([
-                'message' => 'Credenciais inválidas',
-            ], 401);
-        }
-
-        $token = $user->createToken('access-token')->plainTextToken;
-
-        return response()->json([
-            'token' => $token,
-            'user'  => $user,
-        ]);
-    });
-
+  Route::post('/register', [AuthController::class, 'register']);
+  Route::post('/login', [AuthController::class, 'login']);
   Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
   Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
@@ -112,6 +68,6 @@
     Route::patch('/user/update-data', [UserController::class, 'update']);
     Route::post('/passwordCheck', [UserController::class, 'checkPassword']);
   });
-?>
+
   
   

@@ -8,10 +8,19 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+
+    watch: {
+      usePolling: true,
+    },
+  },
+
   preview: {
-    host: true,
-    allowedHosts: [
-      'front-end-production-4e3c.up.railway.app',
-    ]
-  }
+    host: '0.0.0.0',
+    port: 4173,
+  },
 })
