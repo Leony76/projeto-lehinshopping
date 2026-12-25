@@ -116,7 +116,7 @@ const Home = () => {
                 <div className="md:block hidden"><PageSectionTitle textSize="sm:text-2xl text-xl" position="left" title="Avaliações do público" icon={FaCommentDots} /></div>
 
                 <CardsGrid gridType="productReviews" style="border-y-2 border-gray-200 p-2 custom-scroll max-h-[480px] overflow-y-auto">
-                  {reviewsByProduct ? (
+                  {userReviews.length > 0 ? (
                     Object.entries(reviewsByProduct).map(([productId, reviews]) => {
 
                       const product = products.find(p => p.id === Number(productId));
@@ -187,8 +187,8 @@ const Home = () => {
                     {/* <----  ADMIN NEW PRODUCTS SUGGESTS DECISION ----> */}
                     {/* ================================================= */}
 
-                    <div className="md:hidden block"><PageSectionTitle position="centered" title="Sugerir novos produtos" iconSize={35} icon={HiLightBulb}/></div>
-                    <div className="md:block hidden"><PageSectionTitle position="left" title="Sugerir novos produtos" iconSize={35} icon={HiLightBulb}/></div>
+                    <div className="md:hidden block"><PageSectionTitle position="centered" title="Sugestões de novos produtos" iconSize={35} icon={HiLightBulb}/></div>
+                    <div className="md:block hidden"><PageSectionTitle position="left" title="Sugestões de novos produtos" iconSize={35} icon={HiLightBulb}/></div>
 
                     <CardsGrid gridType={"productSuggests"} style="border-y-2 py-2 border-gray-200 px-2 custom-scroll max-h-[465px] overflow-y-auto">
                       {(pendingSuggestions.length > 0) ? (

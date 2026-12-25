@@ -12,6 +12,8 @@ use App\Models\User;
 use App\Models\UserReview;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Storage;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class ProductController extends Controller
 {
@@ -25,7 +27,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function store(Request $request):JsonResponse {
+    public function store(Request $request): JsonResponse {
         $request->validate([
             'name' => 'required|string|min:2|max:50',
             'category' => 'required|string',
@@ -35,7 +37,14 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:1',
         ]);
 
-        $path = $request->file('image')->store('products', 'public');
+        $uploadedImage = cloudinary()->uploadApi()->upload(
+            $request->file('image')->getRealPath(),
+            [
+                'folder' => 'lehinshopping/products',
+            ]
+        );
+
+        $imageUrl = $uploadedImage['secure_url'];
 
         Product::create([
             'name' => $request->name,
@@ -44,7 +53,8 @@ class ProductController extends Controller
             'datePutToSale' => now(),
             'amount' => (int) $request->amount,
             'price' => (float) $request->price,
-            'image' => $path,
+            'image' => $imageUrl,
+            'image_public_id' => $uploadedImage['public_id'],
         ]);
 
         return response()->json([
@@ -52,6 +62,7 @@ class ProductController extends Controller
             'type' => 'success',
         ]);
     }
+
 
     public function create(Request $request):JsonResponse {
         $data = $request->validate([
@@ -130,8 +141,17 @@ class ProductController extends Controller
     }
 
 
-    public function destroy(int $id):JsonResponse {
-        Product::destroy($id);
+    public function destroy(int $id): JsonResponse
+    {
+        $product = Product::findOrFail($id);
+
+        if ($product->image_public_id) {
+            cloudinary()->uploadApi()->destroy(
+                $product->image_public_id
+            );
+        }
+
+        $product->delete();
 
         return response()->json([
             'message' => 'Produto removido com sucesso',
@@ -139,26 +159,39 @@ class ProductController extends Controller
         ], 200);
     }
 
-    public function update(int $id, Request $request):JsonResponse {
+    public function update(int $id, Request $request): JsonResponse {
         $product = Product::findOrFail($id);
 
-        $validate = $request->validate([
-            'name' => 'required|string|max:255',
-            'category' => 'required|string',
-            'description' => 'required|string',
-            'amount' => 'required|integer|min:0',
-            'price' => 'required|numeric|min:0',
-            'image' => 'nullable',
+        $validated = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'category' => 'sometimes|required|string',
+            'description' => 'sometimes|required|string',
+            'amount' => 'sometimes|required|integer|min:0',
+            'price' => 'sometimes|required|numeric|min:0',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ]);
 
-        unset($validate['image']);
+        if (empty($validated) && !$request->hasFile('image')) {
+            return response()->json([
+                'message' => 'Nenhum dado para atualizar',
+                'type' => 'info',
+            ], 422);
+        }
 
-        $product->update($validate);
+        unset($validated['image']);
+
+        $product->update($validated);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('products', 'public');
+            $uploadedImage = cloudinary()->uploadApi()->upload(
+                $request->file('image')->getRealPath(),
+                [
+                    'folder' => 'lehinshopping/products',
+                ]
+            );
+
             $product->update([
-                'image' => $path
+                'image' => $uploadedImage['secure_url'],
             ]);
         }
 
@@ -166,8 +199,10 @@ class ProductController extends Controller
             'message' => 'Produto editado com sucesso',
             'type' => 'success',
             'product' => $product,
-        ], 200);
+        ]);
     }
+
+
 
     public function storeCartProducts(Request $request):JsonResponse {
         $data = $request->validate([
@@ -267,7 +302,7 @@ class ProductController extends Controller
         ], 200);
     }
 
-    public function productSuggest(Request $request, int $userId):JsonResponse {
+    public function productSuggest(Request $request, int $userId): JsonResponse {
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string',
@@ -276,13 +311,15 @@ class ProductController extends Controller
             'image' => 'required|image|mimes:png,jpeg,jpg,webp',
         ]);
 
-        $imagePath = $request->file('image')->store(
-            'product_suggests',
-            'public',
+        $uploadedImage = cloudinary()->uploadApi()->upload(
+            $request->file('image')->getRealPath(),
+            [
+                'folder' => 'lehinshopping/products_suggests',
+            ]
         );
 
         $data['price'] = (float) $data['price'];
-        $data['image'] = $imagePath;
+        $data['image'] = $uploadedImage['secure_url'];
         $data['user_id'] = $userId;
 
         ProductSuggest::create($data);
@@ -327,7 +364,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function addSuggestedProduct(Request $request, int $id):JsonResponse {
+    public function addSuggestedProduct(Request $request, int $id): JsonResponse {
         $data = $request->validate([
             'amount' => 'required|integer|min:1'
         ]);
@@ -343,7 +380,7 @@ class ProductController extends Controller
             'datePutToSale' => now(),
             'amount' => (int) $data['amount'],
             'price' => (float) $suggestedProduct->price,
-            'image' => $suggestedProduct->image,
+            'image' => $suggestedProduct->image, 
         ]);
 
         return response()->json([

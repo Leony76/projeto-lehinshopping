@@ -29,6 +29,7 @@ type EditProductForm = {
 }
 
 const EditProductForm = ({actions, flags, extra, product}:EditProductForm) => {
+
   return (
     <>
       <CardFocusOverlay onClick={() => flags.setShowEditProduct(false)} style={'z-10'}/>
@@ -57,6 +58,7 @@ const EditProductForm = ({actions, flags, extra, product}:EditProductForm) => {
             fieldIcon={MdDescription}
             placeholderValue="Esse produto é isso, isso e isso..."
             value={product.description}
+            maxLength={254}
             fieldName={"Descrição"} 
             onTextArea={(e) => actions.EditProduct(prev => ({...prev, description: e.target.value}))}
           />

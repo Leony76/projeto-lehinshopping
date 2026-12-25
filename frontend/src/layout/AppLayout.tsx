@@ -141,7 +141,7 @@ const AppLayout = ({children, pageSelected}:AppLayout) => {
         {children({search, filter})}
       </main>
       <footer className="w-full flex justify-center border-y-6 border-orange-500 border-double bg-gray-400 py-3">
-        <p className='text-cyan-800 text-center font-semibold text-shadow-sm'>&copy; Leony Leandro Barros, <br className='sm:hidden block'/>Todos os Direitos Reservados.</p>
+        <p className='text-cyan-800 text-center font-semibold text-shadow-sm'>&copy; 2025 Leony Leandro Barros, <br className='sm:hidden block'/>Todos os Direitos Reservados.</p>
       </footer>
     </div>
   )
