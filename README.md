@@ -109,6 +109,19 @@ projeto-shopping-online/
 
 Os comandos abaixo consideram que o terminal está na pasta raiz do repositório, onde está o docker-compose.yml.
 
+## 🛡️ Acesso administrativo
+
+O projeto possui uma conta administrativa previamente configurada, que permite acessar as funcionalidades exclusivas de gerenciamento da plataforma.
+
+Para entrar como administrador, utilize as seguintes credenciais:
+
+| Campo | Credencial |
+|---|---|
+| E-mail | `admin@gmail.com` |
+| Senha | `12345678` |
+
+Após acessar a aplicação com essas credenciais, será possível utilizar as funcionalidades disponíveis para administradores, como o gerenciamento de produtos e a análise de sugestões enviadas pelos usuários.
+
 ## 🚀 Como executar com Docker
 
 **Pré-requisitos**
