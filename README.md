@@ -132,7 +132,7 @@ Após acessar a aplicação com essas credenciais, será possível utilizar as f
 **1. Clone o repositório**
 
 ```
-git clone https://github.com/Leony76/projeto-lehinshopping/tree/production-developer
+git clone https://github.com/Leony76/projeto-lehinshopping
 cd projeto-shopping-online
 ```
 
@@ -268,7 +268,7 @@ Instale na máquina:
 **1. Clone o repositório**
 
 ```
-git clone https://github.com/Leony76/projeto-lehinshopping/tree/production-developer
+git clone https://github.com/Leony76/projeto-lehinshopping
 cd projeto-shopping-online
 ```
 
