@@ -1,7 +1,6 @@
 # 🛍️ Lehinshoppin'
 
-
-O **Lehinshopping'** é uma aplicação web de comércio virtual desenvolvida com React e Laravel. A plataforma permite que usuários explorem produtos, acompanhem seus próprios anúncios, avaliem itens, utilizem uma carteira virtual e participem da construção do catálogo por meio de sugestões. Administradores podem moderar essas sugestões e disponibilizar produtos para venda.
+O **Lehinshoppin'** é uma aplicação web de comércio virtual desenvolvida com React e Laravel. A plataforma permite que usuários explorem produtos, acompanhem seus próprios anúncios, avaliem itens, utilizem uma carteira virtual e participem da construção do catálogo por meio de sugestões. Administradores podem moderar essas sugestões e disponibilizar produtos para venda.
 
 ## 📌 Funcionalidades
 
@@ -65,6 +64,7 @@ O **Lehinshopping'** é uma aplicação web de comércio virtual desenvolvida co
 ## 🧰 Tecnologias utilizadas
 
 **Front-end**
+
 - React 19
 - TypeScript
 - Vite
